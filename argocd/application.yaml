@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: voting
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Ajay12yadav/voting-app-manifests.git
+    targetRevision: main
+    path: voting
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: voting
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
