@@ -15,7 +15,7 @@ spec:
         - name: ghcr-pull
       containers:
         - name: vote
-          image: ghcr.io/ajay12yadav/vote:29
+          image: ghcr.io/ajay12yadav/vote:30
           ports:
             - containerPort: 80
           readinessProbe:
